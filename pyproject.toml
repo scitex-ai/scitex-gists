@@ -55,6 +55,9 @@ scitex-gists = "scitex_gists"
 [project.entry-points."scitex_dev.skills"]
 scitex-gists = "scitex_gists"
 
+[tool.hatch.build.targets.sdist]
+exclude = ["/.coverage.*"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/scitex_gists"]
 
