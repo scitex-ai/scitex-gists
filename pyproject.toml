@@ -4,14 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scitex-gists"
-version = "0.1.8"
+version = "0.1.9"
 description = "SigmaPlot macro conversion utilities for matplotlib"
 readme = "README.md"
 license = "AGPL-3.0-only"
 requires-python = ">=3.10"
-authors = [
-    { name = "Yusuke Watanabe" },
-]
+authors = [{ name = "SciTeX" }]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
@@ -24,7 +22,7 @@ classifiers = [
 ]
 dependencies = [
     "scitex-dev>=0.17.8",
-    "scitex-logging>=0.1.0",
+    "scitex-logging>=0.2.1",
 ]
 
 [project.optional-dependencies]
@@ -46,9 +44,9 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ywatanabe1989/scitex-gists"
-Repository = "https://github.com/ywatanabe1989/scitex-gists"
-Issues = "https://github.com/ywatanabe1989/scitex-gists/issues"
+Homepage = "https://github.com/scitex-ai/scitex-gists"
+Repository = "https://github.com/scitex-ai/scitex-gists"
+Issues = "https://github.com/scitex-ai/scitex-gists/issues"
 Documentation = "https://scitex-gists.readthedocs.io"
 
 [project.entry-points."scitex_dev.docs"]
@@ -56,6 +54,9 @@ scitex-gists = "scitex_gists"
 
 [project.entry-points."scitex_dev.skills"]
 scitex-gists = "scitex_gists"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.coverage.*"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/scitex_gists"]

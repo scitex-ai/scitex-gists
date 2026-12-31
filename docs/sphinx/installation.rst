@@ -18,6 +18,6 @@ Development
 
 .. code-block:: bash
 
-   git clone https://github.com/ywatanabe1989/scitex-gists.git
+   git clone https://github.com/scitex-ai/scitex-gists.git
    cd scitex-gists
    pip install -e ".[all]"

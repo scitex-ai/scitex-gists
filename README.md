@@ -16,12 +16,8 @@
 <p align="center">
   <a href="https://pypi.org/project/scitex-gists/"><img src="https://img.shields.io/pypi/v/scitex-gists?label=pypi" alt="pypi"></a>
   <a href="https://pypi.org/project/scitex-gists/"><img src="https://img.shields.io/pypi/pyversions/scitex-gists?label=python" alt="python"></a>
-  <a href="https://github.com/ywatanabe1989/scitex-gists/actions/workflows/rtd-sphinx-build-on-ubuntu-latest.yml"><img src="https://img.shields.io/github/actions/workflow/status/ywatanabe1989/scitex-gists/rtd-sphinx-build-on-ubuntu-latest.yml?branch=develop&label=docs" alt="docs"></a>
-</p>
-<p align="center">
-  <a href="https://github.com/ywatanabe1989/scitex-gists/actions/workflows/pytest-matrix-on-ubuntu-py3-11-3-12-3-13.yml"><img src="https://img.shields.io/github/actions/workflow/status/ywatanabe1989/scitex-gists/pytest-matrix-on-ubuntu-py3-11-3-12-3-13.yml?branch=develop&label=tests" alt="tests"></a>
-  <a href="https://github.com/ywatanabe1989/scitex-gists/actions/workflows/import-smoke-on-ubuntu-py3-12.yml"><img src="https://img.shields.io/github/actions/workflow/status/ywatanabe1989/scitex-gists/import-smoke-on-ubuntu-py3-12.yml?branch=develop&label=install-check" alt="install-check"></a>
-  <a href="https://codecov.io/gh/ywatanabe1989/scitex-gists"><img src="https://img.shields.io/codecov/c/github/ywatanabe1989/scitex-gists/develop?label=cov" alt="cov"></a>
+  <a href="https://github.com/scitex-ai/scitex-gists/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/scitex-ai/scitex-gists/ci.yml?branch=develop&amp;label=CI" alt="CI"></a>
+  <a href="https://codecov.io/gh/scitex-ai/scitex-gists"><img src="https://img.shields.io/codecov/c/github/scitex-ai/scitex-gists/develop?label=cov" alt="cov"></a>
 </p>
 <!-- scitex-badges:end -->
 
