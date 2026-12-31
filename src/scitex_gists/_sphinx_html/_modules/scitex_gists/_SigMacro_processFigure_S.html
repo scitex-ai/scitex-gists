@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_gists._SigMacro_processFigure_S &mdash; SciTeX Gists v0.1.7</title>
+  <title>scitex_gists._SigMacro_processFigure_S &mdash; SciTeX Gists v0.1.9</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=ca7ad2ea"></script>
+      <script src="../../_static/documentation_options.js?v=d8f9c351"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,56 +88,59 @@
            <div itemprop="articleBody">
              
   <h1>Source code for scitex_gists._SigMacro_processFigure_S</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">scitex_logging</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">slogging</span>
+
+
 <div class="viewcode-block" id="sigmacro_process_figure_s">
 <a class="viewcode-back" href="../../api/scitex_gists.html#scitex_gists.sigmacro_process_figure_s">[docs]</a>
-<span></span><span class="k">def</span><span class="w"> </span><span class="nf">sigmacro_process_figure_s</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Print a macro for SigmaPlot (v12.0) to format a panel.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sigmacro_process_figure_s</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Print a macro for SigmaPlot (v12.0) to format a panel.</span>
 
-<span class="sd">    Please refer to the &#39;Automating Routine Tasks&#39; section of the official documentation.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Please refer to the 'Automating Routine Tasks' section of the official documentation.</span>
+<span class="sd">    """</span>
+    <span class="n">slogging</span><span class="o">.</span><span class="n">getPlainConsole</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">Option Explicit</span>
 
-<span class="sd">&#39; Constants for FLAG_SET_BIT and FLAG_CLEAR_BIT should be defined</span>
-<span class="sd">Const FLAG_SET_BIT As Long = 1 &#39; Assuming value, replace with actual value</span>
-<span class="sd">Const FLAG_CLEAR_BIT As Long = 0 &#39; Assuming value, replace with actual value</span>
+<span class="sd">' Constants for FLAG_SET_BIT and FLAG_CLEAR_BIT should be defined</span>
+<span class="sd">Const FLAG_SET_BIT As Long = 1 ' Assuming value, replace with actual value</span>
+<span class="sd">Const FLAG_CLEAR_BIT As Long = 0 ' Assuming value, replace with actual value</span>
 
-<span class="sd">&#39; Function to set option flag bits on</span>
+<span class="sd">' Function to set option flag bits on</span>
 <span class="sd">Function FlagOn(flag As Long) As Long</span>
 <span class="sd">    FlagOn = flag Or FLAG_SET_BIT</span>
 <span class="sd">End Function</span>
 
-<span class="sd">&#39; Function to set option flag bits off</span>
+<span class="sd">' Function to set option flag bits off</span>
 <span class="sd">Function FlagOff(flag As Long) As Long</span>
 <span class="sd">    FlagOff = flag And Not FLAG_CLEAR_BIT</span>
 <span class="sd">End Function</span>
 
-<span class="sd">&#39; Procedure to set the title size to 8 points</span>
+<span class="sd">' Procedure to set the title size to 8 points</span>
 <span class="sd">Sub setTitleSize()</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.GraphPages(0).CurrentPageObject(GPT_GRAPH).NameObject.SetObjectCurrent</span>
-<span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETOBJECTATTR, STA_SIZE, &quot;111&quot;) &#39; Size set to 8 points</span>
+<span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETOBJECTATTR, STA_SIZE, "111") ' Size set to 8 points</span>
 <span class="sd">End Sub</span>
 
-<span class="sd">&#39; Procedure to set label size for a given dimension to 8 points</span>
+<span class="sd">' Procedure to set label size for a given dimension to 8 points</span>
 <span class="sd">Sub setLabelSize(dimension)</span>
-<span class="sd">    &#39; ActiveDocument.CurrentPageItem.GraphPages(0).CurrentPageObject(GPT_GRAPH).NameObject.SetObjectCurrent</span>
+<span class="sd">    ' ActiveDocument.CurrentPageItem.GraphPages(0).CurrentPageObject(GPT_GRAPH).NameObject.SetObjectCurrent</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.GraphPages(0).CurrentPageObject(GPT_AXIS).NameObject.SetObjectCurrent</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SLA_SELECTDIM, dimension)</span>
-<span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETOBJECTATTR, STA_SIZE, &quot;111&quot;) &#39; Size set to 8 points</span>
+<span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETOBJECTATTR, STA_SIZE, "111") ' Size set to 8 points</span>
 <span class="sd">End Sub</span>
 
-<span class="sd">&#39; Procedure to set tick label size for a given dimension to 7 points</span>
+<span class="sd">' Procedure to set tick label size for a given dimension to 7 points</span>
 <span class="sd">Sub setTickLabelSize(dimension)</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.GraphPages(0).CurrentPageObject(GPT_GRAPH).NameObject.SetObjectCurrent</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SLA_SELECTDIM, dimension)</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.GraphPages(0).CurrentPageObject(GPT_AXIS).TickLabelAttributes(SAA_LINE_MAJORTIC).SetObjectCurrent</span>
-<span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETOBJECTATTR, STA_SIZE, &quot;97&quot;) &#39; Size set to 7 points</span>
+<span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETOBJECTATTR, STA_SIZE, "97") ' Size set to 7 points</span>
 <span class="sd">End Sub</span>
 
-<span class="sd">&#39; Procedure to process tick settings for a given dimension</span>
+<span class="sd">' Procedure to process tick settings for a given dimension</span>
 <span class="sd">Sub processTicks(dimension)</span>
-<span class="sd">    &#39; Ensure the object is correctly targeted before setting attributes</span>
+<span class="sd">    ' Ensure the object is correctly targeted before setting attributes</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.GraphPages(0).CurrentPageObject(GPT_AXIS).NameObject.SetObjectCurrent</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SLA_SELECTDIM, dimension)</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETAXISATTR, SAA_SELECTLINE, 1)</span>
@@ -147,7 +151,7 @@
 <span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETAXISATTR, SAA_TICSIZE, &amp;H00000020)</span>
 <span class="sd">End Sub</span>
 
-<span class="sd">&#39; Procedure to remove an axis for a given dimension</span>
+<span class="sd">' Procedure to remove an axis for a given dimension</span>
 <span class="sd">Sub removeAxis(dimension)</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SLA_SELECTDIM, dimension)</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETAXISATTR, SAA_SUB2OPTIONS, &amp;H00000000)</span>
@@ -156,52 +160,52 @@
 <span class="sd">Sub resizeFigure</span>
 <span class="sd">	ActiveDocument.CurrentPageItem.GraphPages(0).CurrentPageObject(GPT_GRAPH).NameObject.SetObjectCurrent</span>
 <span class="sd">    With ActiveDocument.CurrentPageItem.GraphPages(0).CurrentPageObject(GPT_GRAPH)</span>
-<span class="sd">	&#39;.Top = 0</span>
-<span class="sd">	&#39;.Left = 0</span>
+<span class="sd">	'.Top = 0</span>
+<span class="sd">	'.Left = 0</span>
 <span class="sd">	.Width = &amp;H000004F5&amp;</span>
 <span class="sd">	.Height = &amp;H00000378&amp;</span>
 <span class="sd">	End With</span>
 <span class="sd">End Sub</span>
 
-<span class="sd">&#39; Main procedure</span>
+<span class="sd">' Main procedure</span>
 <span class="sd">Sub Main()</span>
 <span class="sd">    Dim FullPATH As String</span>
 <span class="sd">    Dim OrigPageName As String</span>
 <span class="sd">    Dim ObjectType As String</span>
 <span class="sd">    Dim COLOR As Long</span>
 
-<span class="sd">    &#39; Saves the original page to jump back</span>
+<span class="sd">    ' Saves the original page to jump back</span>
 <span class="sd">    FullPATH = ActiveDocument.FullName</span>
 <span class="sd">    OrigPageName = ActiveDocument.CurrentPageItem.Name</span>
 <span class="sd">    ActiveDocument.NotebookItems(OrigPageName).IsCurrentBrowserEntry = True</span>
 
-<span class="sd">	&#39; Code to set the figure size should be implemented here</span>
+<span class="sd">	' Code to set the figure size should be implemented here</span>
 <span class="sd">    resizeFigure</span>
 
-<span class="sd">    &#39; Set the title sizes</span>
+<span class="sd">    ' Set the title sizes</span>
 <span class="sd">    setTitleSize</span>
 
-<span class="sd">    &#39; Set the sizes of X/Y labels</span>
-<span class="sd">    setLabelSize(1) &#39; X-axis</span>
-<span class="sd">    setLabelSize(2) &#39; Y-axis</span>
+<span class="sd">    ' Set the sizes of X/Y labels</span>
+<span class="sd">    setLabelSize(1) ' X-axis</span>
+<span class="sd">    setLabelSize(2) ' Y-axis</span>
 
-<span class="sd">    &#39; Set the sizes of X/Y tick labels</span>
-<span class="sd">    setTickLabelSize(1) &#39; X-axis</span>
-<span class="sd">    setTickLabelSize(2) &#39; Y-axis</span>
+<span class="sd">    ' Set the sizes of X/Y tick labels</span>
+<span class="sd">    setTickLabelSize(1) ' X-axis</span>
+<span class="sd">    setTickLabelSize(2) ' Y-axis</span>
 
-<span class="sd">    &#39; Set tick length and width</span>
-<span class="sd">    processTicks(1) &#39; X-axis</span>
-<span class="sd">    processTicks(2) &#39; Y-axis</span>
+<span class="sd">    ' Set tick length and width</span>
+<span class="sd">    processTicks(1) ' X-axis</span>
+<span class="sd">    processTicks(2) ' Y-axis</span>
 
-<span class="sd">    &#39; Remove right and top axes</span>
-<span class="sd">    removeAxis(1) &#39; Right axis</span>
-<span class="sd">    removeAxis(2) &#39; Top axis</span>
+<span class="sd">    ' Remove right and top axes</span>
+<span class="sd">    removeAxis(1) ' Right axis</span>
+<span class="sd">    removeAxis(2) ' Top axis</span>
 
-<span class="sd">    &#39; Go back to the original page</span>
+<span class="sd">    ' Go back to the original page</span>
 <span class="sd">	Notebooks(FullPATH).NotebookItems(OrigPageName).Open</span>
 
 <span class="sd">End Sub</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="p">)</span></div>
 
 
@@ -213,9 +217,9 @@
 <div class="viewcode-block" id="SigMacro_processFigure_S">
 <a class="viewcode-back" href="../../api/scitex_gists.html#scitex_gists.SigMacro_processFigure_S">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">SigMacro_processFigure_S</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Deprecated: Use sigmacro_process_figure_s() instead.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Deprecated: Use sigmacro_process_figure_s() instead."""</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-        <span class="s2">&quot;SigMacro_processFigure_S is deprecated, use sigmacro_process_figure_s() instead&quot;</span><span class="p">,</span>
+        <span class="s2">"SigMacro_processFigure_S is deprecated, use sigmacro_process_figure_s() instead"</span><span class="p">,</span>
         <span class="ne">DeprecationWarning</span><span class="p">,</span>
         <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
     <span class="p">)</span>
@@ -230,7 +234,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+    <p>&#169; Copyright 2026, SciTeX.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
