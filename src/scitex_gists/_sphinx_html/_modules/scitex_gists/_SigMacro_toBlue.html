@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_gists._SigMacro_toBlue &mdash; SciTeX Gists v0.1.7</title>
+  <title>scitex_gists._SigMacro_toBlue &mdash; SciTeX Gists v0.1.9</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=ca7ad2ea"></script>
+      <script src="../../_static/documentation_options.js?v=d8f9c351"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -87,66 +88,69 @@
            <div itemprop="articleBody">
              
   <h1>Source code for scitex_gists._SigMacro_toBlue</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">scitex_logging</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">slogging</span>
+
+
 <div class="viewcode-block" id="sigmacro_to_blue">
 <a class="viewcode-back" href="../../api/scitex_gists.html#scitex_gists.sigmacro_to_blue">[docs]</a>
-<span></span><span class="k">def</span><span class="w"> </span><span class="nf">sigmacro_to_blue</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Print a macro for SigmaPlot (v12.0) that changes the color and style of the selected object.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sigmacro_to_blue</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Print a macro for SigmaPlot (v12.0) that changes the color and style of the selected object.</span>
 
-<span class="sd">    Please refer to the &#39;Automating Routine Tasks&#39; section of the official documentation.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Please refer to the 'Automating Routine Tasks' section of the official documentation.</span>
+<span class="sd">    """</span>
+    <span class="n">slogging</span><span class="o">.</span><span class="n">getPlainConsole</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">Option Explicit</span>
 
 <span class="sd">Function FlagOn(flag As Long) As Long</span>
-<span class="sd">    FlagOn = flag Or FLAG_SET_BIT &#39; Use to set option flag bits on, leaving others unchanged</span>
+<span class="sd">    FlagOn = flag Or FLAG_SET_BIT ' Use to set option flag bits on, leaving others unchanged</span>
 <span class="sd">End Function</span>
 
 <span class="sd">Function FlagOff(flag As Long) As Long</span>
-<span class="sd">    FlagOff = flag Or FLAG_CLEAR_BIT &#39; Use to set option flag bits off, leaving others unchanged</span>
+<span class="sd">    FlagOff = flag Or FLAG_CLEAR_BIT ' Use to set option flag bits off, leaving others unchanged</span>
 <span class="sd">End Function</span>
 
 <span class="sd">Function getColor(colorName As String) As Long</span>
 <span class="sd">    Select Case colorName</span>
 
-<span class="sd">        Case &quot;Black&quot;</span>
+<span class="sd">        Case "Black"</span>
 <span class="sd">            getColor = RGB(0, 0, 0)</span>
-<span class="sd">        Case &quot;Gray&quot;</span>
+<span class="sd">        Case "Gray"</span>
 <span class="sd">            getColor = RGB(128, 128, 128)</span>
-<span class="sd">        Case &quot;White&quot;</span>
+<span class="sd">        Case "White"</span>
 <span class="sd">            getColor = RGB(255, 255, 255)</span>
 
 
-<span class="sd">        Case &quot;Blue&quot;</span>
+<span class="sd">        Case "Blue"</span>
 <span class="sd">            getColor = RGB(0, 128, 192)</span>
-<span class="sd">        Case &quot;Green&quot;</span>
+<span class="sd">        Case "Green"</span>
 <span class="sd">            getColor = RGB(20, 180, 20)</span>
-<span class="sd">        Case &quot;Red&quot;</span>
+<span class="sd">        Case "Red"</span>
 <span class="sd">            getColor = RGB(255, 70, 50)</span>
 
 
-<span class="sd">        Case &quot;Yellow&quot;</span>
+<span class="sd">        Case "Yellow"</span>
 <span class="sd">            getColor = RGB(230, 160, 20)</span>
-<span class="sd">        Case &quot;Purple&quot;</span>
+<span class="sd">        Case "Purple"</span>
 <span class="sd">            getColor = RGB(200, 50, 255)</span>
 
 
-<span class="sd">        Case &quot;Pink&quot;</span>
+<span class="sd">        Case "Pink"</span>
 <span class="sd">            getColor = RGB(255, 150, 200)</span>
-<span class="sd">        Case &quot;LightBlue&quot;</span>
+<span class="sd">        Case "LightBlue"</span>
 <span class="sd">            getColor = RGB(20, 200, 200)</span>
 
 
-<span class="sd">        Case &quot;DarkBlue&quot;</span>
+<span class="sd">        Case "DarkBlue"</span>
 <span class="sd">            getColor = RGB(0, 0, 100)</span>
-<span class="sd">        Case &quot;Dan&quot;</span>
+<span class="sd">        Case "Dan"</span>
 <span class="sd">            getColor = RGB(228, 94, 50)</span>
-<span class="sd">        Case &quot;Brown&quot;</span>
+<span class="sd">        Case "Brown"</span>
 <span class="sd">            getColor = RGB(128, 0, 0)</span>
 
 <span class="sd">        Case Else</span>
-<span class="sd">            &#39; Default or error handling</span>
-<span class="sd">            getColor = RGB(0, 0, 0) &#39; Returning black as default or for an unrecognized color</span>
+<span class="sd">            ' Default or error handling</span>
+<span class="sd">            getColor = RGB(0, 0, 0) ' Returning black as default or for an unrecognized color</span>
 <span class="sd">    End Select</span>
 <span class="sd">End Function</span>
 
@@ -155,7 +159,7 @@
 <span class="sd">    ActiveDocument.CurrentPageItem.GraphPages(0).CurrentPageObject(GPT_GRAPH).NameObject.SetObjectCurrent</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SEA_COLOR, COLOR)</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SEA_COLORREPEAT, &amp;H00000002&amp;)</span>
-<span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SEA_THICKNESS, &amp;H00000005&amp;) &#39; .12 mm = .047 Inches</span>
+<span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SEA_THICKNESS, &amp;H00000005&amp;) ' .12 mm = .047 Inches</span>
 <span class="sd">End Sub</span>
 
 <span class="sd">Sub updateScatter(COLOR As Long)</span>
@@ -163,8 +167,8 @@
 <span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SSA_EDGECOLOR, COLOR)</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SSA_COLOR, COLOR)</span>
 <span class="sd">    ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SSA_COLORREPEAT, &amp;H00000002&amp;)</span>
-<span class="sd">	ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SSA_SIZE, &amp;H00000020&amp;) &#39; .8 mm = .032 inch</span>
-<span class="sd">    &#39; fixme scattersize=0.032 Innches</span>
+<span class="sd">	ActiveDocument.CurrentPageItem.SetCurrentObjectAttribute(GPM_SETPLOTATTR, SSA_SIZE, &amp;H00000020&amp;) ' .8 mm = .032 inch</span>
+<span class="sd">    ' fixme scattersize=0.032 Innches</span>
 <span class="sd">End Sub</span>
 <span class="sd">Sub updateSolid(COLOR As Long)</span>
 <span class="sd">	ActiveDocument.CurrentPageItem.GraphPages(0).CurrentPageObject(GPT_GRAPH).NameObject.SetObjectCurrent</span>
@@ -182,29 +186,29 @@
 <span class="sd">	object_type = ActiveDocument.CurrentPageItem.GraphPages(0).CurrentPageObject(GPT_GRAPH).Plots(0).GetAttribute(SLA_TYPE, ObjectType)</span>
 
 <span class="sd">    If object_type = False Then</span>
-<span class="sd">        findObjectType = &quot;Error: Failed to get object type.&quot;</span>
+<span class="sd">        findObjectType = "Error: Failed to get object type."</span>
 <span class="sd">        Exit Function</span>
 <span class="sd">    End If</span>
 
-<span class="sd">    &#39; Map the ObjectType to a string</span>
+<span class="sd">    ' Map the ObjectType to a string</span>
 <span class="sd">    Select Case object_type</span>
 <span class="sd">        Case SLA_TYPE_SCATTER</span>
-<span class="sd">            findObjectType = &quot;Scatter/Line&quot;</span>
+<span class="sd">            findObjectType = "Scatter/Line"</span>
 <span class="sd">        Case SLA_TYPE_BAR</span>
-<span class="sd">            findObjectType = &quot;Bar&quot;</span>
+<span class="sd">            findObjectType = "Bar"</span>
 <span class="sd">        Case SLA_TYPE_STACKED</span>
-<span class="sd">            findObjectType = &quot;Stacked Bar&quot;</span>
+<span class="sd">            findObjectType = "Stacked Bar"</span>
 <span class="sd">        Case SLA_TYPE_TUKEY</span>
-<span class="sd">            findObjectType = &quot;Box&quot;</span>
+<span class="sd">            findObjectType = "Box"</span>
 <span class="sd">        Case SLA_TYPE_3DSCATTER</span>
-<span class="sd">            findObjectType = &quot;3D Scatter/Line&quot;</span>
+<span class="sd">            findObjectType = "3D Scatter/Line"</span>
 <span class="sd">        Case Else</span>
-<span class="sd">            findObjectType = &quot;Unknown Object Type: &quot; &amp; object_type</span>
+<span class="sd">            findObjectType = "Unknown Object Type: " &amp; object_type</span>
 <span class="sd">    End Select</span>
 <span class="sd">    Exit Function</span>
 
 <span class="sd">ErrorHandler:</span>
-<span class="sd">    findObjectType = &quot;An error has occurred: &quot; &amp; Err.Description</span>
+<span class="sd">    findObjectType = "An error has occurred: " &amp; Err.Description</span>
 <span class="sd">End Function</span>
 
 <span class="sd">Sub Main()</span>
@@ -215,37 +219,37 @@
 <span class="sd">    Dim ObjectType As String</span>
 <span class="sd">    Dim COLOR As Long</span>
 
-<span class="sd">    &#39; Remember the original page</span>
+<span class="sd">    ' Remember the original page</span>
 <span class="sd">    FullPATH = ActiveDocument.FullName</span>
 <span class="sd">    OrigPageName = ActiveDocument.CurrentPageItem.Name</span>
 <span class="sd">    ActiveDocument.NotebookItems(OrigPageName).IsCurrentBrowserEntry = True</span>
 
-<span class="sd">    &#39; Get the color value for blue</span>
-<span class="sd">    COLOR = getColor(&quot;Blue&quot;)</span>
+<span class="sd">    ' Get the color value for blue</span>
+<span class="sd">    COLOR = getColor("Blue")</span>
 
-<span class="sd">    &#39; Find the type of the object</span>
+<span class="sd">    ' Find the type of the object</span>
 <span class="sd">    ObjectType = findObjectType()</span>
 
-<span class="sd">    &#39; Check the object type and call the corresponding update function</span>
-<span class="sd">    If ObjectType = &quot;Scatter/Line&quot; Or ObjectType = &quot;3D Scatter/Line&quot; Then</span>
+<span class="sd">    ' Check the object type and call the corresponding update function</span>
+<span class="sd">    If ObjectType = "Scatter/Line" Or ObjectType = "3D Scatter/Line" Then</span>
 <span class="sd">        updatePlot COLOR</span>
 <span class="sd">        updateScatter COLOR</span>
-<span class="sd">    ElseIf ObjectType = &quot;Bar&quot; Or ObjectType = &quot;Stacked Bar&quot; Or ObjectType = &quot;Box&quot; Then</span>
+<span class="sd">    ElseIf ObjectType = "Bar" Or ObjectType = "Stacked Bar" Or ObjectType = "Box" Then</span>
 <span class="sd">        updateSolid COLOR</span>
 <span class="sd">    Else</span>
-<span class="sd">        &#39; Raise a custom error</span>
-<span class="sd">        Err.Raise vbObjectError + 513, &quot;Main&quot;, &quot;Unknown or unsupported object type: &quot; &amp; ObjectType</span>
+<span class="sd">        ' Raise a custom error</span>
+<span class="sd">        Err.Raise vbObjectError + 513, "Main", "Unknown or unsupported object type: " &amp; ObjectType</span>
 <span class="sd">    End If</span>
 
-<span class="sd">    &#39; Go back to the original page</span>
+<span class="sd">    ' Go back to the original page</span>
 <span class="sd">	Notebooks(FullPATH).NotebookItems(OrigPageName).Open</span>
 
 <span class="sd">    Exit Sub</span>
 
 <span class="sd">ErrorHandler:</span>
-<span class="sd">    MsgBox &quot;An error has occurred: &quot; &amp; Err.Description</span>
+<span class="sd">    MsgBox "An error has occurred: " &amp; Err.Description</span>
 <span class="sd">End Sub</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
     <span class="p">)</span></div>
 
 
@@ -257,9 +261,9 @@
 <div class="viewcode-block" id="SigMacro_toBlue">
 <a class="viewcode-back" href="../../api/scitex_gists.html#scitex_gists.SigMacro_toBlue">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">SigMacro_toBlue</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Deprecated: Use sigmacro_to_blue() instead.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Deprecated: Use sigmacro_to_blue() instead."""</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-        <span class="s2">&quot;SigMacro_toBlue is deprecated, use sigmacro_to_blue() instead&quot;</span><span class="p">,</span>
+        <span class="s2">"SigMacro_toBlue is deprecated, use sigmacro_to_blue() instead"</span><span class="p">,</span>
         <span class="ne">DeprecationWarning</span><span class="p">,</span>
         <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
     <span class="p">)</span>
@@ -274,7 +278,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+    <p>&#169; Copyright 2026, SciTeX.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
